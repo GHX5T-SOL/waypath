@@ -131,7 +131,7 @@ export function testSubmitWithEvidenceBundleLinkage(): void {
       evidence_bundle_id: 'bundle:test-evidence',
       claim_type: 'observation',
       source: {
-        source_system: 'test-system',
+        source_system: 'demo-source',
         source_kind: 'observation',
         source_ref: 'test-ref',
       },

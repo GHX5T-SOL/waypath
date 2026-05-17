@@ -1,4 +1,4 @@
-import type { ImportResult } from '../contracts/index.js';
+import type { ImportResult, ImportRun } from '../contracts/index.js';
 import { createDemoSourceReader } from './source-readers-demo.js';
 import {
   createJarvisBrainDbSourceReader,
@@ -224,14 +224,14 @@ export function runBootstrapImport(store: SqliteTruthKernelStorage, manifest: Bo
 }
 
 export function toImportResult(result: BootstrapImportResult, storePath: string): ImportResult {
-  const run = {
+  const run: ImportRun = {
     manifest_id: result.manifest_id,
     mode: result.import_mode,
     imported_at: result.imported_at,
     reader_names: result.readers,
     source_anchors: result.readers.map((reader) => ({
       source_system: reader,
-      source_kind: 'import_reader',
+      source_kind: 'import_reader' as const,
       source_ref: `${result.manifest_id}#${reader}`,
     })),
   };

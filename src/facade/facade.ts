@@ -219,13 +219,13 @@ export function createFacade(options: FacadeOptions = {}): ManagedFacadeApi {
     },
     sourceStatus(): LocalSourceStatusResult {
       return buildSourceStatusResult({
-        sourceAdaptersEnabled: options.sourceAdaptersEnabled,
+        ...(options.sourceAdaptersEnabled ? { sourceAdaptersEnabled: options.sourceAdaptersEnabled } : {}),
         jcpLiveReader,
       });
     },
     health(): WaypathHealthResult {
       return healthCheck(store, {
-        sourceAdaptersEnabled: options.sourceAdaptersEnabled,
+        ...(options.sourceAdaptersEnabled ? { sourceAdaptersEnabled: options.sourceAdaptersEnabled } : {}),
         jcpLiveReader,
       });
     },
@@ -478,7 +478,7 @@ function withEvidenceAppendix(
     store,
     {
       ...(recallWeights ? { weights: recallWeights } : {}),
-      jcpLiveReader,
+      ...(jcpLiveReader ? { jcpLiveReader } : {}),
     },
   );
 

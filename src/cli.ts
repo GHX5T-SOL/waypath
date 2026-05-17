@@ -14,6 +14,13 @@ import { runBenchmarkCli } from './benchmark/index.js';
 import { runScanCli } from './scan/index.js';
 import { exportClaudeMd, exportAgentsMd } from './export/index.js';
 
+type HistoryRecord = {
+  readonly valid_from?: string | null;
+  readonly valid_until?: string | null;
+  readonly status: string;
+  readonly updated_at: string;
+};
+
 export function runCli(argv: string[], io: CliIo): number {
   let parsed;
   try {
@@ -510,8 +517,7 @@ export function runCli(argv: string[], io: CliIo): number {
     const store = createTruthKernelStorage(storePath, { autoMigrate: true });
     try {
       // Try entity history first, then decision history
-      let history: readonly { valid_from?: string | null; valid_until?: string | null; status: string; updated_at: string; [key: string]: unknown }[] =
-        store.listEntityHistory(parsed.entityId);
+      let history: readonly HistoryRecord[] = store.listEntityHistory(parsed.entityId);
       let historyType = 'entity';
 
       if (history.length === 0) {

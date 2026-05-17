@@ -14,8 +14,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "node scripts/build.mjs --check",
-    "test": "npm run build && node dist/tests/run-tests.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && npm run build && node dist/tests/run-tests.js",
     "start": "npm run build && node dist/src/cli.js",
     "codex": "npm run build && node dist/src/cli.js codex --json",
     "clean": "rm -rf dist",
@@ -60,5 +60,9 @@
     "external-brain",
     "session-memory",
     "developer-tools"
-  ]
+  ],
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "typescript": "^6.0.3"
+  }
 }

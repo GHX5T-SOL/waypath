@@ -6,6 +6,7 @@ import type {
   SourceSystem,
   GraphContext,
   GraphRelationshipSummary,
+  ProvenanceRecord,
   SqliteQueryResult,
   TruthDecisionRecord,
   TruthEntityRecord,
@@ -576,13 +577,13 @@ export class SqliteTruthKernelStorage implements TruthKernelStore {
     return row ? mapRelationship(row) : undefined;
   }
 
-  getProvenance(provenanceId: string) {
+  getProvenance(provenanceId: string): ProvenanceRecord | undefined {
     const row = this.get<Record<string, unknown>>(`SELECT * FROM provenance_records WHERE provenance_id = :provenance_id LIMIT 1`, { provenance_id: provenanceId });
     if (!row) return undefined;
     return {
       provenance_id: String(row.provenance_id),
-      source_system: String(row.source_system),
-      source_kind: String(row.source_kind),
+      source_system: String(row.source_system) as SourceSystem,
+      source_kind: String(row.source_kind) as SourceKind,
       source_ref: String(row.source_ref),
       observed_at: row.observed_at === null ? null : String(row.observed_at),
       imported_at: row.imported_at === null ? null : String(row.imported_at),

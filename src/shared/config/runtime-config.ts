@@ -202,8 +202,8 @@ function decodeRuntimeConfig(raw: TomlObject): RuntimeConfig {
 
 function applyEnvOverrides(base: RuntimeConfig, env: EnvMap): RuntimeConfig {
   const sourceAdapterOverrides = { ...(base.sourceAdapters?.enabled ?? {}) };
-  const sourceSystemWeights = { ...(base.retrieval?.weights?.sourceSystems ?? {}) };
-  const sourceKindWeights = { ...(base.retrieval?.weights?.sourceKinds ?? {}) };
+  const sourceSystemWeights: Record<string, number> = { ...(base.retrieval?.weights?.sourceSystems ?? {}) };
+  const sourceKindWeights: Record<string, number> = { ...(base.retrieval?.weights?.sourceKinds ?? {}) };
   let allowMissingLocalReaders = base.import?.allowMissingLocalReaders;
   let reviewQueueLimit = base.reviewQueue?.limit;
 

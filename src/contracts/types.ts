@@ -27,6 +27,8 @@ export type SourceKind =
   | 'transcript'
   | 'note'
   | 'pointer'
+  | 'probe'
+  | 'local_adapter'
   | 'observation'
   | 'daily'
   | 'person'
@@ -72,6 +74,8 @@ const SOURCE_KIND_SET = new Set<string>([
   'transcript',
   'note',
   'pointer',
+  'probe',
+  'local_adapter',
   'observation',
   'daily',
   'person',

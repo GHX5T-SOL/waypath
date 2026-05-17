@@ -466,7 +466,9 @@ export function buildLocalArchiveBundle(
   const extraCandidates = [...jcpRanked.candidates, ...mempalaceCandidates];
   const extraRankedLists: RankedList[] = [
     ...jcpRanked.rankedLists,
-    ...(mempalaceCandidates.length > 0 ? [{ dimension: 'keyword', results: mempalaceCandidates }] : []),
+    ...(mempalaceCandidates.length > 0
+      ? [{ dimension: 'keyword' as const, results: mempalaceCandidates }]
+      : []),
   ];
 
   const searchResults = store
